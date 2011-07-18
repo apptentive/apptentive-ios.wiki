@@ -30,7 +30,7 @@ Submitting user feedback is the core of the API. The `UUID` is primarily used to
     * `feedback[carrier]`: A string describing the wireless service carrier of the device submitting feedback. Optional.
     * `feedback[feedback]`: The feedback, as a string, being submitted. Required.
     * `feedback[feedback_type]`: One of: `bug`, `praise`, `question`, `feedback`. Required.
-    * `feedback[feedback_date]`: The date the feedback was created by the device user. The format corresponds to the `strftime` format `%m/%d/%Y %I:%M%p%z`. Required.
+    * `feedback[feedback_date]`: The date the feedback was created by the device user. The format corresponds to the `strftime` format `%Y-%m-%d %H:%M%z`. Required.
     * `feedback[screenshot]`: A screenshot, as a file. Optional.
         * If present, the HTTP request `Content-Type` should be `multipart/form-data`.
         * If not present, the HTTP request `Content-Type` should be `application/x-www-form-urlencoded`.
