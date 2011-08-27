@@ -1,4 +1,3 @@
-
 [Overview](#overview) | [Authentication](#authentication) | [Scopes](#scopes) | [Errors](#errors) | [Records](#records)
 
 # <a name="overview"></a> Overview
@@ -107,7 +106,7 @@ The following input parameters are supported; none of the parameters are require
 
         May be used to store the country of the user associated with this record.
 
-     * `record[user][birthday]`
+    * `record[user][birthday]`
 
         May be used to store the birthday of the user associated with this record.  If sent in `%m/%d/%Y` format, this value will be available to filters and queries on the site.  If not sent in this format the birthday will be saved as a string.
 
