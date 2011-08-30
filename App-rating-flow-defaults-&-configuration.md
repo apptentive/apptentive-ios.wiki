@@ -1,4 +1,6 @@
-# Triggering the Rating Dialog, based upon your criteria
+# App Rating Flow Configuration Details
+
+## Triggering the Rating Dialog, based upon your criteria
 
 To show the rating dialog after a number of significant events have occurred (taking a photo, passing a level, etc), configure the rating flow like so:
 
@@ -19,7 +21,7 @@ So, let's say you want to show a rating dialog after the user first takes a phot
 
 Then, the first time userDidPerformSignificantEvent:viewController: is called, the rating dialog asking the user if they're enjoying the app would be displayed.
 
-# Defaults for the App Rating Flow:
+## Defaults for the App Rating Flow:
 
 The defaults for the reminders are defined in ATAppRatingFlow.h, and are currently:
 
@@ -30,13 +32,13 @@ The defaults for the reminders are defined in ATAppRatingFlow.h, and are current
 
 which mean, respectively, 30 days of app use before being prompted for feedback, 20 uses of the app or 10 significant events before being prompted, and 5 days between "Remind Me Later" re-prompts. These defaults are subject to change	. 
 
-# Reminder behavior for App Rating Flow
+## Reminder behavior for App Rating Flow
 
 If a user dislikes a version of the app or says No Thanks to rating it, we wait until the next version of the app to pop up the dialog again.
 
 If a user rates the app, we never show the prompt again. 
 
-# Key information required
+## Key information required
 
 In order to make sure that feedback is properly associated with your app, you need the app’s Apptentive API key. Once you’ve created an Apptentive account and add an app, you receive this API key
 
