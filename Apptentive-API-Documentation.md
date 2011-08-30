@@ -18,14 +18,6 @@ or by setting the `oauth_token` query parameter in your request to your access t
 
     curl -i https://api.apptentive.com/...?oauth_token=e57807eb99f8c29f60a27a75a80fec6e
 
-# <a name="scopes"></a> Scopes
-
-TBD
-
-# <a name="errors"></a> Client Errors
-
-TBD
-
 # <a name="records"></a> Records
 
 [Creation](#record_creation) | [Retrieval](#record_retrieval) | [Archive and Activation](#record_archive)
