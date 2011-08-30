@@ -1,5 +1,3 @@
-# App Rating Flow Configuration Details
-
 ## Triggering the Rating Dialog, based upon your criteria
 
 To show the rating dialog after a number of significant events have occurred (taking a photo, passing a level, etc), configure the rating flow like so:
@@ -19,7 +17,7 @@ So, let's say you want to show a rating dialog after the user first takes a phot
     flow.daysBeforePrompt = 0;
     flow.significantEventsBeforePrompt = 1;
 
-Then, the first time 'userDidPerformSignificantEvent:viewController:' is called, the rating dialog asking the user if they're enjoying the app would be displayed.
+Then, the first time `userDidPerformSignificantEvent:viewController:` is called, the rating dialog asking the user if they're enjoying the app would be displayed.
 
 ## Defaults for the App Rating Flow:
 
