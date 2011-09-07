@@ -1,5 +1,3 @@
-## Triggering the Rating Dialog, based upon your criteria
-
 To show the rating dialog after a number of significant events have occurred (taking a photo, passing a level, etc), configure the rating flow like so:
 
     ATAppRatingFlow *flow = [ATAppRatingFlow
