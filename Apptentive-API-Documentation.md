@@ -24,6 +24,10 @@ or by setting the `oauth_token` query parameter in your request to your access t
 
 ## <a name="record_retrieval"></a>Retrieval
 
+You can retrieve a listing of all records for a given app via [GET] `/apps/:id/records` (replace :id with the id of the app):
+
+    curl -i https://api.apptentive.com/apps/:id/records?oauth_token=...
+
 You can retrieve a specific record submitted by an app via [GET] `/records/:id` (replace :id with the id of the record to retrieve):
 
     curl -i https://api.apptentive.com/records/:id?oauth_token=...
