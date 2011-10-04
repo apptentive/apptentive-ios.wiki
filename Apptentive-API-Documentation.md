@@ -20,7 +20,7 @@ or by setting the `oauth_token` query parameter in your request to your access t
 
 # <a name="records"></a> Records
 
-[Creation](#record_creation) | [Retrieval](#record_retrieval) | [Archive and Activation](#record_archive)
+[Creation](#record_creation) | [Retrieval](#record_retrieval) | [Archive and Activation](#record_archive) | [Messages](#message_creation)
 
 ## <a name="record_retrieval"></a>Retrieval
 
@@ -151,3 +151,28 @@ Data sent outside of these fields and structures are ignored.
 Archived records are excluded from the developer inbox, but still available on the system to queries and searches.  You can toggle the archive state of a record via: [PUT] `/records/:id/toggle_archive` (replace :id with the id of the record to toggle):
 
     curl -i -X PUT https://api.apptentive.com/records/:id/toggle_archive?oauth_token=...
+
+## <a name="message_creation"></a> Message Creation
+
+You may add a message to a record via: [POST] `/records/:id/messages` (replace :id with the id of the record to add a message to).  The following fields are supported (required files are noted and marked with an asterisk):
+
+* `message[body]`*
+
+    The body of the message to add.  Required
+
+* `message[subject]`*
+
+    The subject of the message to add.  Required.
+
+* `message[sender_email]`*
+
+    The email address of the message creator.
+
+* `message[sender_name]`*
+
+    The name of the message creator.
+
+As an example:
+
+
+    curl -i -X POST https://api.apptentive.com/records/:id/messages?oauth_token=...?subject=Message_Subject&body=Message_Body&sender_name=Chester
