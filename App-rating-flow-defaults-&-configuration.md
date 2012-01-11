@@ -1,3 +1,17 @@
+##How Does Apptentive Decide to Show the Rating Flow?##
+The Apptentive rating flow is designed to display after a certain set of conditions have been met. There are three conditions we keep track of: number of uses, days since installation, and significant events. You will need to call into Apptentive when your app might want to display the rating flow, and Apptentive will display the rating flow if all of these conditions have been met:
+
+1. There is an internet connection.
+2. The number of days before rating has elapsed, or this condition was disabled by setting it to -1.
+3. The number of uses OR the number of significant events has been met.
+
+If the user sees the rating flow, and decides to have us remind them to rate the app later, different logic is used:
+
+1. There is an internet connection.
+2. The number of days before reminding the user has elapsed.
+
+---
+##How is the Apptentive Rating Flow Configured?##
 To show the rating dialog after a number of significant events have occurred (taking a photo, passing a level, etc), configure the rating flow like so:
 
     ATAppRatingFlow *flow = [ATAppRatingFlow
