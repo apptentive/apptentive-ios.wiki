@@ -22,9 +22,9 @@ Then, when a significant event occurs (user takes a photo, passes a level, etc),
 
     [flow userDidPerformSignificantEvent:YES viewController:vc];
 
-Where YES indicates that the rating flow dialog can be shown if applicable, and vc is the viewController to show the dialog from. This will increment a persistent count of the significant events which have occurred. If the count is greater than or equal to the `significantEventsBeforePrompt` value, and past the number of days in `flow.daysBeforePrompt` (which defaults to 30), then the rating flow will be initiated and a dialog shown to the user.
+Where YES indicates that the rating flow dialog can be shown if applicable, and vc is the viewController from which to show the dialog. This will increment a persistent count of the significant events which have occurred. If the necessary conditions have been met, then the rating flow will be initiated and a dialog shown to the user.
 
-So, let's say you want to show a rating dialog after the user first takes a photo and we don't care how long the user has been using the app. We'd configure the rating flow like so:
+Let's say you want to show a rating dialog after the user first takes a photo and we don't care how long the user has been using the app. We'd configure the rating flow like so:
 
     flow.daysBeforePrompt = 0;
     flow.significantEventsBeforePrompt = 1;
