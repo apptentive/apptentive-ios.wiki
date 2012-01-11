@@ -50,7 +50,7 @@ Then, the first time `userDidPerformSignificantEvent:viewController:` is called,
 ## Reminder behavior for App Rating Flow
 If a user dislikes a version of the app or says No Thanks to rating it, we wait until the next version of the app to pop up the dialog again. This change in logic is handled automatically by the App Rating Flow code.
 
-If a user rates the app, or says they don't like the app, we never show the prompt again.
+If a user rates the app, we never show the prompt again. If the user says they don't like the app, we will not show the App Rating Flow again until the app has been upgraded.
 
 ---
 
