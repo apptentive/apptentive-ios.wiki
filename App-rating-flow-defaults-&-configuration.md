@@ -45,11 +45,14 @@ Let's say you want to show a rating dialog after the user first takes a photo an
 
 Then, the first time `userDidPerformSignificantEvent:viewController:` is called, the rating dialog asking the user if they're enjoying the app would be displayed.
 
+---
+
 ## Reminder behavior for App Rating Flow
+If a user dislikes a version of the app or says No Thanks to rating it, we wait until the next version of the app to pop up the dialog again. This change in logic is handled automatically by the App Rating Flow code.
 
-If a user dislikes a version of the app or says No Thanks to rating it, we wait until the next version of the app to pop up the dialog again.
+If a user rates the app, or says they don't like the app, we never show the prompt again.
 
-If a user rates the app, we never show the prompt again. 
+---
 
 ## Key information required
 
