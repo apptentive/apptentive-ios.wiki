@@ -19,12 +19,9 @@ The default conditions for displaying the App Rating Flow are defined in ATAppRa
     #define kATAppRatingDefaultDaysBeforePrompt 30
     #define kATAppRatingDefaultUsesBeforePrompt 20
     #define kATAppRatingDefaultSignificantEventsBeforePrompt 10
-
-which mean, respectively, 30 days of app use before being prompted for feedback, and either 20 uses of the app or 10 significant events. These defaults are subject to change. 
-
     #define kATAppRatingDefaultDaysBeforeRePrompting 5
 
-The default number of days between "Remind Me Later" re-prompts is 5 days.
+which mean, respectively, 30 days of app use before being prompted for feedback, and either 20 uses of the app or 10 significant events. The default number of days between "Remind Me Later" re-prompts is 5 days. These defaults are subject to change. 
 
 ---
 
