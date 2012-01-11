@@ -25,7 +25,7 @@ which mean, respectively, 30 days of app use before being prompted for feedback,
 
 ---
 
-##How is the Apptentive Rating Flow Configured?##
+##Configuring the App Rating Flow##
 To show the rating dialog after a number of significant events have occurred (taking a photo, passing a level, etc), configure the rating flow like so:
 
     ATAppRatingFlow *flow = [ATAppRatingFlow
