@@ -1,5 +1,5 @@
 ##How Does Apptentive Decide to Show the Rating Flow?##
-The Apptentive rating flow is designed to display after a certain set of conditions have been met. There are three conditions we keep track of: number of uses, days since installation, and significant events. You will need to call into Apptentive when your app might want to display the rating flow, and Apptentive will display the rating flow if all of these conditions have been met:
+The Apptentive rating flow is designed to display after a certain set of conditions have been met. There are three conditions we keep track of: `number of uses`, `days since installation`, and `significant events`. You will need to call into Apptentive when your app might want to display the rating flow, and Apptentive will display the rating flow if all of these conditions have been met:
 
 1. There is an internet connection.
 2. The number of days before rating has elapsed, or this condition was disabled by setting it to -1.
