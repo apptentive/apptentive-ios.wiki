@@ -1,4 +1,4 @@
-##How Does Apptentive Decide to Show the Rating Flow?##
+##App Rating Flow Display Logic##
 The Apptentive rating flow is designed to display after a certain set of conditions have been met. There are three conditions we keep track of: `number of uses`, `days since installation`, and `significant events`. You will need to call into Apptentive when your app might want to display the rating flow, and Apptentive will display the rating flow if all of these conditions have been met:
 
 1. There is an internet connection.
@@ -11,6 +11,23 @@ If the user sees the rating flow, and decides to have us remind them to rate the
 2. The number of days before reminding the user has elapsed.
 
 ---
+
+##App Rating Flow Defaults##
+
+The default conditions for displaying the App Rating Flow are defined in ATAppRatingFlow.h, and are currently:
+
+    #define kATAppRatingDefaultDaysBeforePrompt 30
+    #define kATAppRatingDefaultUsesBeforePrompt 20
+    #define kATAppRatingDefaultSignificantEventsBeforePrompt 10
+
+which mean, respectively, 30 days of app use before being prompted for feedback, and either 20 uses of the app or 10 significant events. These defaults are subject to change. 
+
+    #define kATAppRatingDefaultDaysBeforeRePrompting 5
+
+The default number of days between "Remind Me Later" re-prompts is 5 days.
+
+---
+
 ##How is the Apptentive Rating Flow Configured?##
 To show the rating dialog after a number of significant events have occurred (taking a photo, passing a level, etc), configure the rating flow like so:
 
@@ -30,17 +47,6 @@ Let's say you want to show a rating dialog after the user first takes a photo an
     flow.significantEventsBeforePrompt = 1;
 
 Then, the first time `userDidPerformSignificantEvent:viewController:` is called, the rating dialog asking the user if they're enjoying the app would be displayed.
-
-## Defaults for the App Rating Flow:
-
-The defaults for the reminders are defined in ATAppRatingFlow.h, and are currently:
-
-    #define kATAppRatingDefaultDaysBeforePrompt 30
-    #define kATAppRatingDefaultUsesBeforePrompt 20
-    #define kATAppRatingDefaultSignificantEventsBeforePrompt 10
-    #define kATAppRatingDefaultDaysBeforeRePrompting 5
-
-which mean, respectively, 30 days of app use before being prompted for feedback, 20 uses of the app or 10 significant events before being prompted, and 5 days between "Remind Me Later" re-prompts. These defaults are subject to change. 
 
 ## Reminder behavior for App Rating Flow
 
