@@ -68,7 +68,7 @@ When making calls to the Apptentive REST API, one of the following response stat
 
 ### <a name="records"></a> Records
 
-** Operations **
+**Operations**
 
  * [Listing](#record_listing)
  * [Retrieval](#record_retrieval)
@@ -77,22 +77,22 @@ When making calls to the Apptentive REST API, one of the following response stat
 
 #### <a name="record_listing"></a> Listing
 
-** Description **  
+**Description:**  
 Returns a listing of all records for a given app.
 
-** Method: ** GET
+**Method:** GET
 
-** URI: **  `/records/`
+**URI:**  `/records/`
 
-** Parameters: ** 
+**Parameters:** 
 
 None
 
-** Response: ** 
+**Response:** 
 
 An array of Apptentive records.
 
-** Example: **
+**Example:**
 
 ```
 curl -i -H "Authorization: OAuth API_ACCESS_TOKEN" https://api.apptentive.com/records
@@ -158,22 +158,22 @@ Connection: close
 
 ##### <a name="record_retrieval"></a> Retrieval
 
-** Description **  
+**Description:**  
 Returns a specific record for a given app.
 
-** Method: ** GET
+**Method:** GET
 
-** URI: **  `/records/{id}`
+**URI:**  `/records/{id}`
 
-** Parameters: ** 
+**Parameters:** 
 
 id:  The ID of the record to be retrieved
 
-** Response: ** 
+**Response:** 
 
 The requested Apptentive record.
 
-** Example: **
+**Example:**
 
 ```
 curl -i -H "Authorization: OAuth API_ACCESS_TOKEN" https://api.apptentive.com/records/4f6cd30ba902916768000001
@@ -236,14 +236,14 @@ Connection: close
 
 #### <a name="record_creation"></a> Creation
 
-** Description **  
+**Description:**  
 Creates an Apptentive Record
 
-** Method: ** POST
+**Method** POST
 
-** URI: **  `/records`
+**URI:**  `/records`
 
-** Parameters: ** 
+**Parameters:** 
 
 * `data` May be set to a JSON object containing app-specific data to be associted with the record.
 * `file` May be set to a JSON object containing key value pairs of files to associate with the record.  Keys should be set to the file reference (e.g. "screenshot", "crash_log") and the value should contain the base64 encoded file.
@@ -294,11 +294,11 @@ Creates an Apptentive Record
 	* `author` The name and/or email address of the author of the client
 	* `platform` The name or type of the platform that the client is currently running on.
 
-** Response: ** 
+**Response:** 
 
 The created Apptentive record.
 
-** Example: **
+**Example:**
 
 ```
 curl -i -X POST -H "Content-type: application/json" -H "Authorization: OAuth API_ACCESS_TOKEN"  -d '{"data": {"my_app_id": 123}, "feedback": {"feedback": "Great app!", "type": "praise"}, "user": {"name": "Sample User", "email": "example@example.com"}, "device": {"os_name": "iOS", "os_version": "5.0.1"}, "client": {"language": "curl"}}' https://api.apptentive.com/records
@@ -366,22 +366,22 @@ Connection: close
 
 #### <a name="record_toggle_archive"></a> Archive / Un-Archive
 
-** Description **  
+**Description:**  
 Toggles the archived state of a given record
 
-** Method: ** PUT
+**Method** PUT
 
-** URI: **  `/records/{id}/toggle_archive`
+**URI:**  `/records/{id}/toggle_archive`
 
-** Parameters: ** 
+**Parameters:** 
 
 id:  The ID of the record to toggle state for
 
-** Response: ** 
+**Response:** 
 
 Status code 204, no body.
 
-** Example: **
+**Example:**
 
 ```
 curl -i -X PUT -H "Authorization: OAuth API_ACCESS_TOKEN" https://api.apptentive.com/records/4f6cdc75a902915fa80002f3/toggle_archive
@@ -396,29 +396,29 @@ Connection: close
 
 ### <a name="surveys"></a> Surveys
 
-** Operations **
+**Operations**
 
  * [Listing](#survey_listing)
  * [Retrieval](#survey_retrieval)
  * [Deactivating](#survey_deactivate)
 
 #### <a name="survey_listing"></a> Listing
-** Description **  
+**Description:**  
 Retrieves the list of all surveys for the app.
 
-** Method: ** GET
+**Method** GET
 
-** URI: **  `/surveys`
+**URI:**  `/surveys`
 
-** Parameters: ** 
+**Parameters:** 
 
 None
 
-** Response: ** 
+**Response:** 
 
 An array of Apptentive surveys.
 
-** Example: **
+**Example:**
 
 ```
 curl -i -H "Authorization: OAuth API_ACCESS_TOKEN" https://api.apptentive.com/surveys
@@ -485,22 +485,22 @@ Connection: close
 ```
 
 #### <a name="survey_retrieval"></a> Retrieval
-** Description **  
+**Description:**  
 Retrieves a specific survey.
 
-** Method: ** GET
+**Method** GET
 
-** URI: **  `/surveys/{id}`
+**URI:**  `/surveys/{id}`
 
-** Parameters: ** 
+**Parameters:** 
 
 id: The ID of the survey to be retrieved
 
-** Response: ** 
+**Response:** 
 
 The requested Apptentive survey.
 
-** Example: **
+**Example:**
 
 ```
 curl -i -H "Authorization: OAuth API_ACCESS_TOKEN" https://api.apptentive.com/surveys/4f5fdb6c1e0535635600101d
@@ -563,22 +563,22 @@ Connection: close
 ```
 
 #### <a name="survey_deactivating"></a> Deactivate
-** Description **  
+**Description:**  
 Deactivates the given survey
 
-** Method: ** PUT
+**Method** PUT
 
-** URI: **  `/surveys/{id}`
+**URI:**  `/surveys/{id}`
 
-** Parameters: ** 
+**Parameters:** 
 
 id: The id of the survey to deactivate
 
-** Response: ** 
+**Response:** 
 
 Status code 204, no body.
 
-** Example: **
+**Example:**
 
 ```
 curl -i -X PUT -H "Authorization: OAuth API_ACCESS_TOKEN" https://api.apptentive.com/surveys/4f5fdb6c1e0535635600101d/deactivate
