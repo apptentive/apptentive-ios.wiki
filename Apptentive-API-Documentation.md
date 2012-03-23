@@ -1,178 +1,592 @@
-[Overview](#overview) | [Authentication](#authentication) | [Scopes](#scopes) | [Errors](#errors) | [Records](#records)
 
-# <a name="overview"></a> Overview
+# <a name="overview"/></a>Apptentive REST API Documentation
 
-The Apptentive API is located at https://api.apptentive.com.  All requests must be made over https/SSL.
+The Apptentive REST API allows for direct access and manipulation of data stored on Apptentive servers.  In addition to being used by Apptentive clients (e.g. for [iPhone](http://github.com/apptentive/apptentive-ios) and [Android](github.com/apptentive/apptentive-android)), the REST API is used to power the Apptentive dashboard, inbox, and survey management tools at [www.apptentive.com](http://www.apptentive.com).  The REST API can be used by Apptentive customers to export their data or build custom applications powered by Apptentive.
+ 
+#### Document Contents:
 
-All API responses are returned as JSON.
+  * **[Overview](#overview)**
+  * **Requests & Responses**
+      * [Base URL](#base)
+	  * [Request and Response Formats](#formats)
+	  * [Authentication](#authentication)
+	  * [Response Status Codes & Errors](#errors)
+  * **Resources**
+  	  * [Records](#records)
+  	  * [Surveys](#surveys)
 
-# <a name="authentication"></a> Authentication
 
-All Apptentive APIs require OAuth2 authentication.  For authentication as an App (e.g. to post a record), the access token is generated in advance and available on the Apptentive website.
+## Requests & Responses
 
-You may authenticate through the use of an Authorization header as follows:
 
-    Authorization: OAuth e57807eb99f8c29f60a27a75a80fec6e
+### <a name="base"></a> Base URL
 
-or by setting the `oauth_token` query parameter in your request to your access token:
+All Apptentive REST APIs have the following base URL:
 
-    curl -i https://api.apptentive.com/...?oauth_token=e57807eb99f8c29f60a27a75a80fec6e
+```
+https://api.apptentive.com
+```
 
-# <a name="records"></a> Records
+To protect the security and privacy of Apptentive data, all REST APIs are served using HTTPS.
 
-[Creation](#record_creation) | [Retrieval](#record_retrieval) | [Archive and Activation](#record_archive) | [Messages](#message_creation)
+### <a name="formats"></a> Request and Response Formats
 
-## <a name="record_retrieval"></a>Retrieval
+The Apptentive REST APIs use JSON for both requests and responses.
 
-You can retrieve a listing of all records for a given app via [GET] `/apps/:id/records` (replace :id with the id of the app):
+#### <a name="authentication"></a> Authentication
 
-    curl -i https://api.apptentive.com/apps/:id/records?oauth_token=...
+All Apptentive REST APIs are scoped to given app, and require authenticaion using that app's OAuth2 access token.  You may retrieve an app's access token  by logging into the [Apptentive Website](http://www.apptentive.com), selecting the app whose access token you'd like the retrieve, and then navigating to that app's settings page.
 
-You can retrieve a specific record submitted by an app via [GET] `/records/:id` (replace :id with the id of the record to retrieve):
+Yoy may either authenticate throuth the use of an Authorization header, or by setting the `oauth_token` questy paramter in your request to your access token.
 
-    curl -i https://api.apptentive.com/records/:id?oauth_token=...
+**Example using the authorization header** 
 
-You can retrieve the most recent user fields (from a record that has some user data present) for a given device uuid via [GET] `/records/recent_user` and setting the `uuid` parameter.  This is useful if you want to pre-populate user contact information across multiple apps on a given device.  If the provided uuid is not in the SHA1 format, only records with the given uuid scoped to the authenticated app will be returned; otherwise records from all apps will be searched.
+```
+curl -H "Authorization: OAuth YOUR_API_TOKEN" https://api.apptentive.com/surveys/active
+```
 
-    curl -i https://api.apptentive.com/records/recent_user?uuid=...&oauth_token=...
+**Example using the query parameter**
 
-## <a name="record_creation"></a>Creation
+```
+curl https://api.apptentive.com/surveys/active?oauth_token=YOUR_API_TOKEN
+```
 
-You can create a record via [POST] `/records`:
+#### <a name="errors"></a> Response Status Codes & Errors
 
-    curl -i https://api.apptentive.com/records?oauth_token=...
+When making calls to the Apptentive REST API, one of the following response status code will be returned:
 
-The following input parameters are supported; none of the parameters are required and all formats are supported unless otherwise noted:
+ * **200 OK**: The request was successful and the response body, when present, contains the updated resource.
+ * **201 CREATED**: The request was successful and the provided resource has been created on the server.
+ * **304 NOT MODIFIED**: The resource has not been modified on the server and your client's cached version is still up to date.
+ * **401 UNAUTHORIZED**: The provided API token is either incorrect or does not have permission to access/update the requested resource.
+ * **404 NOT FOUND**: The resource you're trying to access does not exist.
+ * **405 METHOD NOT ALLOWED**: The resource you're accessing does not support the requested method (e.g. PUT, POST).
+ * **422 UNPROCESSABLE ENTITY**: The resource you're providing to the server is incomplete and cannot be stored.  The response body will typically contain the specific error that occurred.
+ * **500 SERVER ERROR**: An temporary internal error has occurred.  We are informed of these errors and investigate immediatley.  Please try your request again later.
 
-* `record[data][:key]`
+## Resources
 
-    May be used to send arbitrary app specific data to be stored as hash with a key of `:key` and the provided value.  Nested values may be created by nesting keys: `record[data][:key1][:key2]`.  Example:  `curl -F "record[data][user][token]=..." -F "record[data][user][join_date]=..." -F "oauth_token=..." https://api.apptentive.com/records` will create a data hash of `{user: {token: ..., join_date: ...}}`
+### <a name="records"></a> Records
 
-* `record[file][:key]`
+** Operations **
 
-    May be used to send files associated with the record and associated with the given `:key`.  Multiple files may be sent by using different keys.  You may send the content-type along with the file; otherwise it will attempt to be determined from the file extension and/or binary header.  Known file types (e.g. images) will be available for display on the website.  Example:  `curl -F "record[file][screenshot]=@screenshot.gif;type=image/gif" -F "record[file][crash_log]=@crash.txt;type=text/plain" F "oauth_token=..." -i https://api.apptentive.com/records`
+ * [Listing](#record_listing)
+ * [Retrieval](#record_retrieval)
+ * [Creation](#record_creation)
+ * [Archive State](#record_toggle_archive)
 
-* `record[date]`
+#### <a name="record_listing"></a> Listing
 
-    The date and time that the record was recorded on the client.  This may be different than the date and time that the record was actually uploaded to the server.  If sent in `%m/%d/%Y %I:%M%p%z` format, this value will be available to filters and queries on the site.  If not sent in this format the date will be saved as a string.
+** Description **  
+Returns a listing of all records for a given app.
 
-* `record[tags]`
+** Method: ** GET
 
-    May be used to submit tags for the record as a comma separated list.  Example: `curl -F "record[tags]=iOS,crash,..." -F "oauth_token=..." -i https://api.apptentive.com/records`
+** URI: **  `/records/`
 
-* Feedback Structure
-    * `record[feedback][feedback]`
+** Parameters: ** 
 
-        May be used to submit user provided feedback as a string.  Will be treated as text\plain.
+None
 
-    * `record[feedback][type]`
+** Response: ** 
 
-        May be used to categorize the type of user provided feedback as a string.  (Example: "bug", "suggestion", etc.).  
+An array of Apptentive records.
 
-* User Structure
-    * `record[user][name]`
+** Example: **
 
+```
+curl -i -H "Authorization: OAuth API_ACCESS_TOKEN" https://api.apptentive.com/records
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+X-UA-Compatible: IE=Edge
+ETag: "d17f2f5c106670fb2fdc8c12ad6e2bbe"
+Cache-Control: max-age=0, private, must-revalidate
+X-Request-Id: 8d39cfcdd8db3f73c4aea197bd199ef4
+X-Runtime: 1.251586
+Connection: close
+
+[
+    {
+        "id": "4f6cd30ba902916768000001",
+        "summary": "I have a question. from Fake User",
+        "device": {
+            "_id": "4f6cd30fa902916768000002",
+            "board": null,
+            "bootloader_version": null,
+            "brand": null,
+            "build_id": null,
+            "build_type": null,
+            "carrier": null,
+            "cpu": null,
+            "current_carrier": null,
+            "device": null,
+            "manufacturer": null,
+            "model": "iPhone Simulator",
+            "network_type": null,
+            "os_build": null,
+            "os_name": null,
+            "os_version": null,
+            "product": null,
+            "radio_version": null,
+            "uuid": "46D40D5E-C11C-6F51-BD1F-CD8C922CCA1E"
+        },
+        "user": {
+            "_id": "4f6cd313a902916768000003",
+            "birthday": null,
+            "city": null,
+            "country": null,
+            "email": "fakeuser@example.com",
+            "name": "Fake User",
+            "phone_number": "",
+            "state": null,
+            "street": null,
+            "zip": null
+        },
+        "feedback": {
+            "_id": "4f6cd318a902916768000004",
+            "feedback": "I have a question",
+            "source": null,
+            "type": "bug"
+        },
+        "date": "Wed, 23 Mar 2011 04:55:00 GMT",
+        "archived": true
+    }
+, ...
+]
+```
+
+##### <a name="record_retrieval"></a> Retrieval
+
+** Description **  
+Returns a specific record for a given app.
+
+** Method: ** GET
+
+** URI: **  `/records/{id}`
+
+** Parameters: ** 
+
+id:  The ID of the record to be retrieved
+
+** Response: ** 
+
+The requested Apptentive record.
+
+** Example: **
+
+```
+curl -i -H "Authorization: OAuth API_ACCESS_TOKEN" https://api.apptentive.com/records/4f6cd30ba902916768000001
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+X-UA-Compatible: IE=Edge
+ETag: "f14541cfa75b8d4cdd6c2396d50ef705"
+Cache-Control: max-age=0, private, must-revalidate
+X-Request-Id: 4dc7e82c3a6fcb04cacde605318a8782
+X-Runtime: 0.030816
+Connection: close
+
+{
+    "id": "4f6cd30ba902916768000001",
+    "summary": "I have a question. from Fake User",
+    "device": {
+        "_id": "4f6cd30fa902916768000002",
+        "board": null,
+        "bootloader_version": null,
+        "brand": null,
+        "build_id": null,
+        "build_type": null,
+        "carrier": null,
+        "cpu": null,
+        "current_carrier": null,
+        "device": null,
+        "manufacturer": null,
+        "model": "iPhone Simulator",
+        "network_type": null,
+        "os_build": null,
+        "os_name": null,
+        "os_version": null,
+        "product": null,
+        "radio_version": null,
+        "uuid": "46D40D5E-C11C-6F51-BD1F-CD8C922CCA1E"
+    },
+    "user": {
+        "_id": "4f6cd313a902916768000003",
+        "birthday": null,
+        "city": null,
+        "country": null,
+        "email": "fakeuser@example.com",
+        "name": "Fake User",
+        "phone_number": "",
+        "state": null,
+        "street": null,
+        "zip": null
+    },
+    "feedback": {
+        "_id": "4f6cd318a902916768000004",
+        "feedback": "I have a question",
+        "source": null,
+        "type": "bug"
+    },
+    "date": "Wed, 23 Mar 2011 04:55:00 GMT",
+    "archived": true
+}
+```
+
+#### <a name="record_creation"></a> Creation
+
+** Description **  
+Creates an Apptentive Record
+
+** Method: ** POST
+
+** URI: **  `/records`
+
+** Parameters: ** 
+
+* `data` May be set to a JSON object containing app-specific data to be associted with the record.
+* `file` May be set to a JSON object containing key value pairs of files to associate with the record.  Keys should be set to the file reference (e.g. "screenshot", "crash_log") and the value should contain the base64 encoded file.
+* `date` The date and time that the record was created on the client, which may be different that the time that the record was actually posted to the server.  Should be sent in `%m/%d/%Y %I:%M%p%z` format to be available for filters and queries on the site.
+* `feedback` A JSON object used for creating feedback that will appear in the app inbox.  The following keys are supported:
+
+	* `feedback` The actual feedback itself as plain text.
+	* `type` May be used to categorize the type of user provided feedback as a string.  (Example: "bug", "suggestion", etc.).
+
+* `user` A JSON object used to store information about the user associated with this record.  The following keys are supported:
+
+    * `name` The user's name
+    * `email` The user's email address. No validation is performed on the submitted email to ensure that it is a valid email address.
+	* `phone_number` The user's phone number. The phone number will be stored as a string without any validation on the format of the phone number.
         May be used to store the name of the user associated with this record.
+    * `street` The user's street address
+    * `city` The user's city
+    * `state` The user's state
+    * `zip_code` The user's zip code
+    * `country` The user's country
+    * `zip_code` The user's zip code
+    * `birthday`  The user's birthday.  If sent in `%m/%d/%Y` format, this value will be available to filters and queries on the site.  If not sent in this format the birthday will be saved as a string.
 
-    * `record[user][email]`
+* `device` A JSON object used to store information about the device associated with this record.  The following keys are supported, and all associated values are stored as a string:
 
-        May be used to store the email address of the user associated with this record.  No validation is performed on the submitted email to ensure that it is a valid email address.
+	* `os_name` The name of the OS (e.g. iOS, Android)
+	* `os_version` The build of the OS.
+	* `os_build` The version of the OS.
+    * `manufacturer`  The device manufacturer.
+    * `model` The device model
+    * `board` The device board name
+    * `board` The device product name
+    * `brand` The device brand name
+    * `cpu` The device CPU type
+    * `uuid` The unique identifier of the device
+    * `carrier` The (default) carrier device
+    * `current_carrier` The device's currently active carrier
+    * `network_type` The type of cellular network that the device is currently using
+    * `build_type` The type of the device build (e.g. production, test)
+    * `build_id` The device build identifier
+    * `bootloader_version` The device bootloader version
+    * `radio_version` The device radio firmware version
 
-    * `record[user][phone_number]`
+* `client` A JSON object used to store information about the client creating this record.  The following keys are supported:
 
-        May be used to store the phone number of the user associated with this record.  The phone number will be stored as a string without any validation on the format of the phone number.
+	* `version` The version of the client
+	* `language` The programming language that the client is implemented in
+	* `author` The name and/or email address of the author of the client
+	* `platform` The name or type of the platform that the client is currently running on.
 
-    * `record[user][street]`
+** Response: ** 
 
-        May be used to store the street address of the user associated with this record.
+The created Apptentive record.
 
-    * `record[user][city]`
+** Example: **
 
-        May be used to store the city of the user associated with this record.
+```
+curl -i -X POST -H "Content-type: application/json" -H "Authorization: OAuth API_ACCESS_TOKEN"  -d '{"data": {"my_app_id": 123}, "feedback": {"feedback": "Great app!", "type": "praise"}, "user": {"name": "Sample User", "email": "example@example.com"}, "device": {"os_name": "iOS", "os_version": "5.0.1"}, "client": {"language": "curl"}}' https://api.apptentive.com/records
 
-    * `record[user][state]`
+HTTP/1.1 201 Created
+Location: https://api.apptentive.com/records/4f6cdc75a902915fa80002f3
+Content-Type: application/json; charset=utf-8
+X-UA-Compatible: IE=Edge
+ETag: "1249aacfe8e119402506f2ca71cfc48d"
+Cache-Control: max-age=0, private, must-revalidate
+X-Request-Id: 387218fb14b274c4691b4c466bd2c8ad
+X-Runtime: 0.256560
+Connection: close
 
-        May be used to store the state of the user associated with this record.
-
-    * `record[user][zip_code]`
-
-        May be used to store the zip_code of the user associated with this record.
-
-    * `record[user][country]`
-
-        May be used to store the country of the user associated with this record.
-
-    * `record[user][birthday]`
-
-        May be used to store the birthday of the user associated with this record.  If sent in `%m/%d/%Y` format, this value will be available to filters and queries on the site.  If not sent in this format the birthday will be saved as a string.
-
-* Device Structure
-    * `record[device][os_name]`
-
-        May be used to store the OS name of the device associated with this record. (e.g. iOS, Mac OS).
-
-    * `record[device][os_version]`
-
-        May be used to store the OS version of the device associated with this record.  Stored as a string.
-
-    * `record[device][manufacturer]`
-
-        May be used to store the manufacturer of the device associated with this record.
-
-    * `record[device][model]`
-
-        May be used to store the model of the device associated with this record.
-
-    * `record[device][uuid]`
-
-        May be used to store the unique identifier of the device associated with this record.
-
-    * `record[device][carrier]`
-
-        May be used to store the carrier of the device associated with this record.  (e.g. Sprint, China Mobile)
-
-* Client Structure
-    * `record[client][version]`
-
-        May be used to store the version number of the Apptentive client associated with this record.
-
-    * `record[client][author]`
-
-        May be used to store the author of the Apptentive client associated with this record.
-
-    * `record[client][language]`
-
-        May be used to store the programming language of the Apptentive client associated with this record.
-
-Data sent outside of these fields and structures are ignored.
-
-## <a name="record_archive"></a> Archive / Un-Archive
-
-Archived records are excluded from the developer inbox, but still available on the system to queries and searches.  You can toggle the archive state of a record via: [PUT] `/records/:id/toggle_archive` (replace :id with the id of the record to toggle):
-
-    curl -i -X PUT https://api.apptentive.com/records/:id/toggle_archive?oauth_token=...
-
-## <a name="message_creation"></a> Message Creation
-
-You may add a message to a record via: [POST] `/records/:id/messages` (replace :id with the id of the record to add a message to).  The following fields are supported (required files are noted and marked with an asterisk):
-
-* `message[body]`*
-
-    The body of the message to add.  Required
-
-* `message[subject]`*
-
-    The subject of the message to add.  Required.
-
-* `message[sender_email]`*
-
-    The email address of the message creator.
-
-* `message[sender_name]`*
-
-    The name of the message creator.
-
-As an example:
+{
+    "id": "4f6cdc75a902915fa80002f3",
+    "summary": "Great app! from Sample User",
+    "device": {
+        "_id": "4f6cdc75a902915fa80002f4",
+        "board": null,
+        "bootloader_version": null,
+        "brand": null,
+        "build_id": null,
+        "build_type": null,
+        "carrier": null,
+        "cpu": null,
+        "current_carrier": null,
+        "device": null,
+        "manufacturer": null,
+        "model": null,
+        "network_type": null,
+        "os_build": null,
+        "os_name": "iOS",
+        "os_version": "5.0.1",
+        "product": null,
+        "radio_version": null,
+        "uuid": null
+    },
+    "user": {
+        "_id": "4f6cdc75a902915fa80002f5",
+        "birthday": null,
+        "city": null,
+        "country": null,
+        "email": "example@example.com",
+        "name": "Sample User",
+        "phone_number": null,
+        "state": null,
+        "street": null,
+        "zip": null
+    },
+    "feedback": {
+        "_id": "4f6cdc75a902915fa80002f6",
+        "feedback": "Great app!",
+        "source": null,
+        "type": "praise"
+    },
+    "date": "Fri, 23 Mar 2012 20:26:29 GMT",
+    "data": {
+        "my_app_id": 123
+    },
+    "archived": false
+}
+```
 
 
-    curl -i -X POST https://api.apptentive.com/records/:id/messages?oauth_token=...?subject=Message_Subject&body=Message_Body&sender_name=Chester
+#### <a name="record_toggle_archive"></a> Archive / Un-Archive
+
+** Description **  
+Toggles the archived state of a given record
+
+** Method: ** PUT
+
+** URI: **  `/records/{id}/toggle_archive`
+
+** Parameters: ** 
+
+id:  The ID of the record to toggle state for
+
+** Response: ** 
+
+Status code 204, no body.
+
+** Example: **
+
+```
+curl -i -X PUT -H "Authorization: OAuth API_ACCESS_TOKEN" https://api.apptentive.com/records/4f6cdc75a902915fa80002f3/toggle_archive
+
+HTTP/1.1 204 No Content
+X-UA-Compatible: IE=Edge
+Cache-Control: no-cache
+X-Request-Id: 63ac08bc30016c7da4188448c265cbdc
+X-Runtime: 0.023623
+Connection: close
+```
+
+### <a name="surveys"></a> Surveys
+
+** Operations **
+
+ * [Listing](#survey_listing)
+ * [Retrieval](#survey_retrieval)
+ * [Deactivating](#survey_deactivate)
+
+#### <a name="survey_listing"></a> Listing
+** Description **  
+Retrieves the list of all surveys for the app.
+
+** Method: ** GET
+
+** URI: **  `/surveys`
+
+** Parameters: ** 
+
+None
+
+** Response: ** 
+
+An array of Apptentive surveys.
+
+** Example: **
+
+```
+curl -i -H "Authorization: OAuth API_ACCESS_TOKEN" https://api.apptentive.com/surveys
+
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+X-UA-Compatible: IE=Edge
+ETag: "f45b4a64930e73973e5f5e6b2348b23c"
+Cache-Control: max-age=0, private, must-revalidate
+X-Request-Id: 429c9354818d59df130442278a0610d6
+X-Runtime: 0.292133
+Connection: close
+
+[
+    {
+        "id": "4f5fdb6c1e0535635600101d",
+        "questions": [
+            {
+                "id": "4f5fdb6c1e0535635600101e",
+                "answer_choices": [
+                    {
+                        "id": "4f5fdb6c1e0535635600101f",
+                        "value": "Chocolate"
+                    },
+                    {
+                        "id": "4f5fdb6c1e05356356001020",
+                        "value": "Vanilla"
+                    }
+                ],
+                "value": "Favorite Flavor of Ice Cream?",
+                "type": "multichoice",
+                "required": false
+            }
+        ],
+        "date": "2012-03-13T16:42:36-07:00",
+        "response_count": 2,
+        "responses": [
+            {
+                "question": "Favorite Flavor of Ice Cream?",
+                "type": "multichoice",
+                "required": false,
+                "responses": [
+                    {
+                        "choice": "Chocolate",
+                        "count": 1
+                    },
+                    {
+                        "choice": "Vanilla",
+                        "count": 1
+                    }
+                ]
+            }
+        ],
+        "success_message": false,
+        "name": "Ice Cream Survey",
+        "required": false,
+        "multiple_responses": true,
+        "show_success_message": false,
+        "active": false
+    }
+   , …
+]
+```
+
+#### <a name="survey_retrieval"></a> Retrieval
+** Description **  
+Retrieves a specific survey.
+
+** Method: ** GET
+
+** URI: **  `/surveys/{id}`
+
+** Parameters: ** 
+
+id: The ID of the survey to be retrieved
+
+** Response: ** 
+
+The requested Apptentive survey.
+
+** Example: **
+
+```
+curl -i -H "Authorization: OAuth API_ACCESS_TOKEN" https://api.apptentive.com/surveys/4f5fdb6c1e0535635600101d
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+X-UA-Compatible: IE=Edge
+ETag: "2b2b1a55dc1aab1c24937f4c1f6cf466"
+Cache-Control: max-age=0, private, must-revalidate
+X-Request-Id: fb5aacefe168e1a91cec73870ebf8390
+X-Runtime: 0.030032
+Connection: close
+
+{
+   "id": "4f5fdb6c1e0535635600101d",
+   "questions": [
+       {
+           "id": "4f5fdb6c1e0535635600101e",
+           "answer_choices": [
+               {
+                   "id": "4f5fdb6c1e0535635600101f",
+                   "value": "Chocolate"
+               },
+               {
+                   "id": "4f5fdb6c1e05356356001020",
+                   "value": "Vanilla"
+               }
+           ],
+           "value": "Favorite Flavor of Ice Cream?",
+           "type": "multichoice",
+           "required": false
+       }
+   ],
+   "date": "2012-03-13T16:42:36-07:00",
+   "response_count": 2,
+   "responses": [
+       {
+           "question": "Favorite Flavor of Ice Cream?",
+           "type": "multichoice",
+           "required": false,
+           "responses": [
+               {
+                   "choice": "Chocolate",
+                   "count": 1
+               },
+               {
+                   "choice": "Vanilla",
+                   "count": 1
+               }
+           ]
+       }
+   ],
+   "success_message": false,
+   "name": "Ice Cream Survey",
+   "required": false,
+   "multiple_responses": true,
+   "show_success_message": false,
+   "active": false
+}
+```
+
+#### <a name="survey_deactivating"></a> Deactivate
+** Description **  
+Deactivates the given survey
+
+** Method: ** PUT
+
+** URI: **  `/surveys/{id}`
+
+** Parameters: ** 
+
+id: The id of the survey to deactivate
+
+** Response: ** 
+
+Status code 204, no body.
+
+** Example: **
+
+```
+curl -i -X PUT -H "Authorization: OAuth API_ACCESS_TOKEN" https://api.apptentive.com/surveys/4f5fdb6c1e0535635600101d/deactivate
+
+HTTP/1.1 204 No Content
+X-UA-Compatible: IE=Edge
+Cache-Control: no-cache
+X-Request-Id: d99a277e3caf44cde97921a5af269d8f
+X-Runtime: 0.031789
+Connection: close
+```
