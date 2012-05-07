@@ -1,4 +1,3 @@
-
 # <a name="overview"/></a>Apptentive REST API Documentation
 
 The Apptentive REST API allows for direct access and manipulation of data stored on Apptentive servers.  In addition to being used by Apptentive clients (e.g. for [iPhone](http://github.com/apptentive/apptentive-ios) and [Android](github.com/apptentive/apptentive-android)), the REST API is used to power the Apptentive dashboard, inbox, and survey management tools at [www.apptentive.com](http://www.apptentive.com).  The REST API can be used by Apptentive customers to export their data or build custom applications powered by Apptentive.
@@ -245,7 +244,7 @@ Creates an Apptentive Record
 
 **Parameters:** 
 
-* `data` May be set to a JSON object containing app-specific data to be associted with the record.
+* `data` May be set to a JSON object containing app-specific data to be associated with the record.
 * `file` May be set to a JSON object containing key value pairs of files to associate with the record.  Keys should be set to the file reference (e.g. "screenshot", "crash_log") and the value should contain the base64 encoded file.
 * `date` The date and time that the record was created on the client, which may be different that the time that the record was actually posted to the server.  Should be sent in `%m/%d/%Y %I:%M%p%z` format to be available for filters and queries on the site.
 * `feedback` A JSON object used for creating feedback that will appear in the app inbox.  The following keys are supported:
