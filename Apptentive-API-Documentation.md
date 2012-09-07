@@ -290,7 +290,7 @@ Creates an Apptentive Record
 
     * `version` The version of the app
     * `build_number` The build number of the app
-    * `preferred_locale` The preferred or primary locale for the app
+    * `primary_locale` The primary locale for the app
     * `supported_locales` An (ordered) array of supported locales for the app.
 
 *  `client` A JSON object used to store information about the Apptentive client creating this record.  The following keys are supported:
