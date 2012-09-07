@@ -286,7 +286,14 @@ Creates an Apptentive Record
     * `bootloader_version` The device bootloader version
     * `radio_version` The device radio firmware version
 
-* `client` A JSON object used to store information about the client creating this record.  The following keys are supported:
+* `app_version` A JSON object used to store information about the current version of the app creating this record.  The following keys are supported, and all associated values are strings:
+
+    * `version` The version of the app
+    * `build_number` The build number of the app
+    * `preferred_locale` The preferred or primary locale for the app
+    * `supported_locales` An (ordered) array of supported locales for the app.
+
+*  `client` A JSON object used to store information about the Apptentive client creating this record.  The following keys are supported:
 
 	* `version` The version of the client
 	* `language` The programming language that the client is implemented in
@@ -295,7 +302,7 @@ Creates an Apptentive Record
 
 **Response:** 
 
-The created Apptentive record.
+The id of the created Apptentive record.
 
 **Example:**
 
