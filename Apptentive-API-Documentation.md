@@ -36,7 +36,7 @@ The Apptentive REST APIs use JSON for both requests and responses.
 
 All Apptentive REST APIs are scoped to given app, and require authenticaion using that app's OAuth2 access token.  You may retrieve an app's access token  by logging into the [Apptentive Website](http://www.apptentive.com), selecting the app whose access token you'd like the retrieve, and then navigating to that app's settings page.
 
-Yoy may either authenticate throuth the use of an Authorization header, or by setting the `oauth_token` questy paramter in your request to your access token.
+YouYou may either authenticate through the use of an Authorization header, or by setting the `oauth_token` parameter in your request to your access token.
 
 **Example using the authorization header** 
 
@@ -61,7 +61,7 @@ When making calls to the Apptentive REST API, one of the following response stat
  * **404 NOT FOUND**: The resource you're trying to access does not exist.
  * **405 METHOD NOT ALLOWED**: The resource you're accessing does not support the requested method (e.g. PUT, POST).
  * **422 UNPROCESSABLE ENTITY**: The resource you're providing to the server is incomplete and cannot be stored.  The response body will typically contain the specific error that occurred.
- * **500 SERVER ERROR**: An temporary internal error has occurred.  We are informed of these errors and investigate immediatley.  Please try your request again later.
+ * **500 SERVER ERROR**: An temporary internal error has occurred.  We are informed of these errors and investigate immediately.  Please try your request again later.
 
 ## Resources
 
@@ -404,13 +404,39 @@ Connection: close
 
 **Operations**
 
+ * [Survey Structure](#survey_structure)
  * [Listing](#survey_listing)
  * [Retrieval](#survey_retrieval)
  * [Deactivating](#survey_deactivate)
 
+#### <a name="survey_structure"></a> Survey Structure
+
+Each survey response may contain the following fields:
+
+* `id` The unique id of the survey (used when submitting responses)
+* `name` The name of the survey
+* `description` A short (1-2 sentence) description of the survey.
+* `active` A boolean indicating whether the given survey is active (still accepting submissions)
+* `date` The survey creation date
+* `success_message` A message that should be shown to the user on successful submission of a survey response.
+* `required` A boolean indicating whether or not the user should be required to complete the given survey (DEPRECATED)
+* `multiple_responses` When `true`, indicates that the user may complete the survey more than once.  When `false`, the survey may only be completed once by a given user.
+* `questions` An array of questions in the survey.  Questions may have the following fields:
+
+	* `id` The id of the question
+	* `value` The question string (example:  What is your favorite color?)
+	* `type`  The question type.  Currently one of `singleline`, `multichoice`, or `multiselect`.
+	* `answer_choice` An array of answer choices (only present for multichoice or multiselect surveys.  The answer_choice objects have the following fields:
+	
+	  * `id`  The id of the answer choice
+	  * `value` The value/string for the choice 
+
+
+
+
 #### <a name="survey_listing"></a> Listing
 **Description:**  
-Retrieves the list of all surveys for the app.
+Retrieves the list of all surveys (optionally matching as set of criteria) for the app.
 
 **Method** GET
 
@@ -420,7 +446,7 @@ Retrieves the list of all surveys for the app.
 
 All parameters are optional.
 
-* `tags` An array or comma seperate string of tags.  Only surveys matching tagged with *all* of the provided tags will be returned.
+* `tags` An array or comma separate string of tags.  Only surveys matching tagged with *all* of the provided tags will be returned.
 * `active` `1` to only return active (non-archived) surveys.  (All other values are ignored).
 * `inactive` `1` to only return inactive (archived) surveys.  (All other values are ignored).
 * `limit` The maximum number of surveys to return.
@@ -429,7 +455,7 @@ All parameters are optional.
 
 An array of surveys (matching the specified parameters if provided).
 
-Results should be considered valid for the duration set in the Cache-Control header (in seconds), and should not be cached publiclly.
+Results should be considered valid for the duration set in the Cache-Control header (in seconds), and should not be cached publicly.
 
 **Example:**
 
