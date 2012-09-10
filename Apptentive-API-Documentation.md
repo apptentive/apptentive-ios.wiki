@@ -418,76 +418,105 @@ Retrieves the list of all surveys for the app.
 
 **Parameters:** 
 
-None
+All parameters are optional.
+
+* `tags` An array or comma seperate string of tags.  Only surveys matching tagged with *all* of the provided tags will be returned.
+* `active` `1` to only return active (non-archived) surveys.  (All other values are ignored).
+* `inactive` `1` to only return inactive (archived) surveys.  (All other values are ignored).
+* `limit` The maximum number of surveys to return.
 
 **Response:** 
 
-An array of Apptentive surveys.
+An array of surveys (matching the specified parameters if provided).
+
+Results should be considered valid for the duration set in the Cache-Control header (in seconds), and should not be cached publiclly.
 
 **Example:**
 
 ```
-curl -i -H "Authorization: OAuth API_ACCESS_TOKEN" https://api.apptentive.com/surveys
-
-
 HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 X-UA-Compatible: IE=Edge
 ETag: "f45b4a64930e73973e5f5e6b2348b23c"
-Cache-Control: max-age=0, private, must-revalidate
+Cache-Control: max-age=86400, private
 X-Request-Id: 429c9354818d59df130442278a0610d6
 X-Runtime: 0.292133
 Connection: close
 
-[
-    {
-        "id": "4f5fdb6c1e0535635600101d",
-        "questions": [
-            {
-                "id": "4f5fdb6c1e0535635600101e",
-                "answer_choices": [
-                    {
-                        "id": "4f5fdb6c1e0535635600101f",
-                        "value": "Chocolate"
-                    },
-                    {
-                        "id": "4f5fdb6c1e05356356001020",
-                        "value": "Vanilla"
-                    }
-                ],
-                "value": "Favorite Flavor of Ice Cream?",
-                "type": "multichoice",
-                "required": false
-            }
-        ],
-        "date": "2012-03-13T16:42:36-07:00",
-        "response_count": 2,
-        "responses": [
-            {
-                "question": "Favorite Flavor of Ice Cream?",
-                "type": "multichoice",
-                "required": false,
-                "responses": [
-                    {
-                        "choice": "Chocolate",
-                        "count": 1
-                    },
-                    {
-                        "choice": "Vanilla",
-                        "count": 1
-                    }
-                ]
-            }
-        ],
-        "success_message": false,
-        "name": "Ice Cream Survey",
-        "required": false,
-        "multiple_responses": true,
-        "show_success_message": false,
-        "active": false
-    }
-   , …
-]
+{
+    "surveys": [
+        {
+            "id": "4f6362326338d40001000212",
+            "questions": [
+                {
+                    "id": "4f6362326338d40001000213",
+                    "answer_choices": [
+                        {
+                            "id": "4f6362326338d40001000214",
+                            "value": "Answer 1"
+                        },
+                        {
+                            "id": "4f6362326338d40001000215",
+                            "value": "Answer 2"
+                        },
+                        {
+                            "id": "4f6362326338d40001000216",
+                            "value": "Answer 3"
+                        }
+                    ],
+                    "instructions": "select one",
+                    "value": "First Question",
+                    "type": "multichoice",
+                    "required": false
+                },
+                {
+                    "id": "4f6362326338d40001000217",
+                    "answer_choices": [
+                        {
+                            "id": "4f6362326338d40001000218",
+                            "value": "BMW"
+                        },
+                        {
+                            "id": "4f6362326338d40001000219",
+                            "value": "Aston Martin"
+                        },
+                        {
+                            "id": "4f6362326338d4000100021a",
+                            "value": "Land Rover"
+                        },
+                        {
+                            "id": "4f6362326338d4000100021b",
+                            "value": "Tesla"
+                        },
+                        {
+                            "id": "4f6362326338d4000100021c",
+                            "value": "Other"
+                        }
+                    ],
+                    "instructions": "select one",
+                    "value": "What kind of car would you really, really like to have if given the choice?",
+                    "type": "multichoice",
+                    "required": false
+                },
+                {
+                    "id": "4f6362326338d4000100021d",
+                    "value": "If Other, Please Specify",
+                    "type": "singleline",
+                    "required": false
+                }
+            ],
+            "date": "2012-03-16T08:54:26-07:00",
+            "success_message": false,
+            "name": "Test Survey",
+            "description": "A survey description.",
+            "required": false,
+            "multiple_responses": true,
+            "show_success_message": false,
+            "active": false
+        },
+        …
+    ]
+}
 ```
 
 #### <a name="survey_retrieval"></a> Retrieval
