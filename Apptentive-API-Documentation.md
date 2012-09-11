@@ -300,6 +300,14 @@ Creates an Apptentive Record
 	* `author` The name and/or email address of the author of the client
 	* `platform` The name or type of the platform that the client is currently running on.
 
+* `app_version` A JSON object used to store information about the application creating this record.  The following keys are supported:
+
+	* `version` The application's version (treated as a string)
+	* `build_number`  The build number of the application (treated as a string)
+	* `primary_locale`  The primary/preferred locale for the application (e.g. "en")
+	* `supported_locales` An array of supported locales for the application (e.g. ["en", "es"])
+
+
 **Response:** 
 
 The id of the created Apptentive record.
