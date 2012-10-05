@@ -274,7 +274,7 @@ Creates an Apptentive Record
     * `manufacturer`  The device manufacturer.
     * `model` The device model
     * `board` The device board name
-    * `board` The device product name
+    * `product` The device product name
     * `brand` The device brand name
     * `cpu` The device CPU type
     * `uuid` The unique identifier of the device
