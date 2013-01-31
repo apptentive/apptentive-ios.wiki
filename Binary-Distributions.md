@@ -15,3 +15,15 @@ We maintain the downloads for older binary distributions for debugging and compa
 * [0.4.0](https://github.com/downloads/apptentive/apptentive-ios/apptentive_ios_sdk-0.4.tar.gz) - Fixes for reachability/ratings flow, moving metrics into main library.
 * [0.3.4](https://github.com/downloads/apptentive/apptentive-ios/apptentive_ios_sdk-0.3.4.tar.gz) - Updates to surveys support.
 * [0.3.3](https://github.com/downloads/apptentive/apptentive-ios/apptentive_ios_sdk-0.3.3.tar.gz) - Fixes bug preventing server-side ratings config from working correctly
+
+# Integration
+
+Download and decompress one of the above releases and place the folder somewhere inside your project's directory hierarchy. Then, drag the headers, ApptentiveResources.bundle, and library into your Xcode project file tree.
+
+In your target's `Build Settings` section, add the following to your 
+`Other Linker Flags` settings:
+
+    -ObjC -all_load
+
+That should be it for adding the library. You can continue with the API integration as usual after that.
+
