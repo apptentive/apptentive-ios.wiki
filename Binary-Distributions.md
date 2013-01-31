@@ -1,6 +1,8 @@
+These are the downloads for our binary distributions.
+
 # Latest Release
 
-[0.4.7](https://github.com/downloads/apptentive/apptentive-ios/apptentive_ios_sdk-0.4.7.tar.gz) - More iOS 6 and Xcode 4.5 compatibility, dropping armv6, date fixes. See changelog.
+* [0.4.7](https://github.com/downloads/apptentive/apptentive-ios/apptentive_ios_sdk-0.4.7.tar.gz) - More iOS 6 and Xcode 4.5 compatibility, dropping armv6, date fixes. See changelog.
 
 # Older Releases
 
