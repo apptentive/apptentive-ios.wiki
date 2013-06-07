@@ -2,4 +2,4 @@
 
 [[App Rating Flow Defaults & Configuration]]
 
-[[Binary Releases]]
+[[Binary Distributions]]
