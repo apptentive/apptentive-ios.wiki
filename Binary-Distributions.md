@@ -2,12 +2,13 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [0.4.9](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/0.4.9/apptentive_ios_sdk-0.4.9.tar.gz) - Support for tagged surveys. Lots of bug fixes.
+* [1.0.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.0.0/apptentive_ios_sdk-1.0.0.tar.gz) - Message Center release. Lots of API and UI changes.
 
 # Older Releases
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [0.4.9](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/0.4.9/apptentive_ios_sdk-0.4.9.tar.gz) - Support for tagged surveys. Lots of bug fixes.
 * [0.4.8](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/0.4.8/apptentive_ios_sdk-0.4.8.tar.gz) - Lots of bug fixes.
 * [0.4.7](https://github.com/downloads/apptentive/apptentive-ios/apptentive_ios_sdk-0.4.7.tar.gz) - More iOS 6 and Xcode 4.5 compatibility, dropping armv6, date fixes. See changelog.
 * [0.4.6](https://github.com/downloads/apptentive/apptentive-ios/apptentive_ios_sdk-0.4.6.tar.gz) - iOS 6 compatibility, fix for modal view controllers. Details in changelog.
