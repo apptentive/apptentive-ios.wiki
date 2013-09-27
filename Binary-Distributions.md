@@ -2,12 +2,13 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [1.1.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.1.0/apptentive_ios_sdk-1.1.0.tar.gz) - Enterprise Surveys
+* [1.1.1](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.1.1/apptentive_ios_sdk-1.1.1.tar.gz) - iOS 7 Compatibility
 
 # Older Releases
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [1.1.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.1.0/apptentive_ios_sdk-1.1.0.tar.gz) - Enterprise Surveys
 * [1.0.1](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.0.1/apptentive_ios_sdk-1.0.1.tar.gz) - Localization, iOS 7 compatibility, and bug fixes
 * [1.0.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.0.0/apptentive_ios_sdk-1.0.0.tar.gz) - Message Center release. Lots of API and UI changes.
 * [0.4.9](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/0.4.9/apptentive_ios_sdk-0.4.9.tar.gz) - Support for tagged surveys. Lots of bug fixes.
