@@ -2,12 +2,13 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [1.2.1](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.2.1/apptentive_ios_sdk-1.2.1.tar.gz) - Fix for disabled "Write a Review" button
+* [1.2.2](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.2.2/apptentive_ios_sdk-1.2.2.tar.gz) - Upgrade messages
 
 # Older Releases
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [1.2.1](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.2.1/apptentive_ios_sdk-1.2.1.tar.gz) - Fix for disabled "Write a Review" button
 * [1.2.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.2.0/apptentive_ios_sdk-1.2.0.tar.gz) - Person information updating, server setting for requiring email
 * [1.1.1](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.1.1/apptentive_ios_sdk-1.1.1.tar.gz) - iOS 7 Compatibility
 * [1.1.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.1.0/apptentive_ios_sdk-1.1.0.tar.gz) - Enterprise Surveys
