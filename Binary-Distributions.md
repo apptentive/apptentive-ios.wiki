@@ -2,7 +2,7 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [1.2.3](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.2.2/apptentive_ios_sdk-1.2.3.tar.gz) - Core Data Migration Related Crash Fixes
+* [1.2.3](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.2.3/apptentive_ios_sdk-1.2.3.tar.gz) - Core Data Migration Related Crash Fixes
 
 # Older Releases
 
