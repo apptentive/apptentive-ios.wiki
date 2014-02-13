@@ -2,12 +2,13 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [1.2.6](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.2.6/apptentive_ios_sdk-1.2.6.tar.gz) - Message Attachments
+* [1.2.7](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.2.7/apptentive_ios_sdk-1.2.7.tar.gz) - Various changes: `engage:` return type, `initiallyUseMessageCenter`, etc.
 
 # Older Releases
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [1.2.6](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.2.6/apptentive_ios_sdk-1.2.6.tar.gz) - Message Attachments
 * [1.2.5](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.2.5/apptentive_ios_sdk-1.2.5.tar.gz) - iOS 7, CocoaPods, Other Bug Fixes
 * [1.2.4](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.2.4/apptentive_ios_sdk-1.2.4.tar.gz) - iOS 7 UI Refresh
 * [1.2.3](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.2.3/apptentive_ios_sdk-1.2.3.tar.gz) - Core Data Migration Related Crash Fixes
