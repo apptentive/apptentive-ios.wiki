@@ -2,12 +2,13 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [1.3.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.3.0/apptentive_ios_sdk-1.3.0.tar.gz) - Dropping iOS 4 Support, Various Fixes
+* [1.4.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.4.0/apptentive_ios_sdk-1.4.0.tar.gz) - Engagement Framework
 
 # Older Releases
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [1.3.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.3.0/apptentive_ios_sdk-1.3.0.tar.gz) - Dropping iOS 4 Support, Various Fixes
 * [1.2.9](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.2.9/apptentive_ios_sdk-1.2.9.tar.gz) - Changes to `initialUserEmailAddress` and other small fixes
 * [1.2.8](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.2.8/apptentive_ios_sdk-1.2.8.tar.gz) - Bug fixes for NSAssert and setting `initialEmailAddress`
 * [1.2.7](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.2.7/apptentive_ios_sdk-1.2.7.tar.gz) - Various changes: `engage:` return type, `initiallyUseMessageCenter`, etc.
