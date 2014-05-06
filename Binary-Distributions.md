@@ -2,12 +2,13 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [1.4.2](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.4.2/apptentive_ios_sdk-1.4.2.tar.gz) - Integration with Amazon SNS Push Notifications
+* [1.4.3](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.4.3/apptentive_ios_sdk-1.4.3.tar.gz) - Debugging Options, Custom Data Improvements, Chinese/Japanese Text Input
 
 # Older Releases
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [1.4.2](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.4.2/apptentive_ios_sdk-1.4.2.tar.gz) - Integration with Amazon SNS Push Notifications
 * [1.4.1](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.4.1/apptentive_ios_sdk-1.4.1.tar.gz) - Fix for Engagement Framework Event Labels
 * [1.4.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.4.0/apptentive_ios_sdk-1.4.0.tar.gz) - Engagement Framework
 * [1.3.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.3.0/apptentive_ios_sdk-1.3.0.tar.gz) - Dropping iOS 4 Support, Various Fixes
