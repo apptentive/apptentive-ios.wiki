@@ -2,12 +2,13 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [1.5.1](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.5.1/apptentive_ios_sdk-1.5.1.tar.gz) - Fix for Surveys on iOS 5 and iOS 6, fix for CocoaPods Trunk
+* [1.5.2](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.5.2/apptentive_ios_sdk-1.5.2.tar.gz) - Fix for Submitting Feedback without Email Address
 
 # Older Releases
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [1.5.1](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.5.1/apptentive_ios_sdk-1.5.1.tar.gz) - Fix for Surveys on iOS 5 and iOS 6, fix for CocoaPods Trunk
 * [1.5.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.5.0/apptentive_ios_sdk-1.5.0.tar.gz) - Surveys on Engagement Framework
 * [1.4.3](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.4.3/apptentive_ios_sdk-1.4.3.tar.gz) - Debugging Options, Custom Data Improvements, Chinese/Japanese Text Input
 * [1.4.2](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.4.2/apptentive_ios_sdk-1.4.2.tar.gz) - Integration with Amazon SNS Push Notifications
