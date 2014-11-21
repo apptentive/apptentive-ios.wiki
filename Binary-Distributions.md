@@ -2,12 +2,13 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [1.6.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.6.0/apptentive_ios_sdk-1.6.0.tar.gz) - Added `willShowInteractionForEvent:` method, xib-based Launch Images
+* [1.6.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.6.0/apptentive_ios_sdk-1.6.0.tar.gz) - Improved FeedbackDemo, fix for default Rating Prompt text when Message Center is disabled.
 
 # Older Releases
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [1.6.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.6.0/apptentive_ios_sdk-1.6.0.tar.gz) - Added `willShowInteractionForEvent:` method, xib-based Launch Images
 * [1.5.8](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.5.8/apptentive_ios_sdk-1.5.8.tar.gz) - Additional iOS 8 support, fix for Interactions using Custom Data targeting
 * [1.5.7](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.5.7/apptentive_ios_sdk-1.5.7.tar.gz) - Xcode 6 Support, Miscellaneous fixes.
 * [1.5.6](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.5.6/apptentive_ios_sdk-1.5.6.tar.gz) - iOS 8 fixes, Asset Catalog icons.
