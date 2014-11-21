@@ -2,7 +2,7 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [1.6.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.6.0/apptentive_ios_sdk-1.6.0.tar.gz) - Improved FeedbackDemo, fix for default Rating Prompt text when Message Center is disabled.
+* [1.6.1](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.6.1/apptentive_ios_sdk-1.6.1.tar.gz) - Improved FeedbackDemo, fix for default Rating Prompt text when Message Center is disabled.
 
 # Older Releases
 
