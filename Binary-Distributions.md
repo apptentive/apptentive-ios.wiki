@@ -2,12 +2,13 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [1.7.2](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.7.2/apptentive_ios_sdk-1.7.1.tar.gz) - Fix for Engaging Events on Background Threads
+* [1.7.3](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.7.2/apptentive_ios_sdk-1.7.3.tar.gz) - UI Improvements, New Localizations, Interaction Testing via Feedback Demo
 
 # Older Releases
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [1.7.2](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.7.2/apptentive_ios_sdk-1.7.2.tar.gz) - Fix for Engaging Events on Background Threads
 * [1.7.1](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.7.1/apptentive_ios_sdk-1.7.1.tar.gz) - Notes
 * [1.6.1](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.6.1/apptentive_ios_sdk-1.6.1.tar.gz) - Improved FeedbackDemo, fix for default Rating Prompt text when Message Center is disabled.
 * [1.6.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.6.0/apptentive_ios_sdk-1.6.0.tar.gz) - Added `willShowInteractionForEvent:` method, xib-based Launch Images
