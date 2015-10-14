@@ -2,12 +2,13 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [2.0.2](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/2.0.2/apptentive_ios_sdk-2.0.2.tar.gz) - Fixes for UIAppearance, in-app notifications. 
+* [2.0.3](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/2.0.3/apptentive_ios_sdk-2.0.3.tar.gz) - Bug Fixes for Memory Leak, Image Messages
 
 # Older Releases
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [2.0.2](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/2.0.2/apptentive_ios_sdk-2.0.2.tar.gz) - Fixes for UIAppearance, in-app notifications. 
 * [2.0.1](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/2.0.1/apptentive_ios_sdk-2.0.1.tar.gz) - Fixes for CocoaPods release of Message Center + ARC
 * [2.0.0](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/2.0.0/apptentive_ios_sdk-2.0.0.tar.gz) - Message Center, ARC, Apptentive Push Notifications
 * [1.7.3](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/1.7.2/apptentive_ios_sdk-1.7.3.tar.gz) - UI Improvements, New Localizations, Interaction Testing via Feedback Demo
