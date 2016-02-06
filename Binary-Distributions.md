@@ -2,12 +2,13 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [2.1.1](https://github.com/apptentive/apptentive-ios/releases/download/v2.1.1/apptentive_ios_sdk-2.1.1.tar.gz) - Bug fixes, deprecation warning fixes, and code formatting. 
+* [2.1.1](https://github.com/apptentive/apptentive-ios/releases/download/v2.1.2/apptentive_ios_sdk-2.1.2.tar.gz) - Bug fixes, module name. 
 
 # Older Releases
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [2.1.1](https://github.com/apptentive/apptentive-ios/releases/download/v2.1.1/apptentive_ios_sdk-2.1.1.tar.gz) - Bug fixes, deprecation warning fixes, and code formatting. 
 * [2.1.0](https://github.com/apptentive/apptentive-ios/releases/download/v2.1.0/apptentive_ios_sdk-2.1.0.tar.gz) - Improvements to Message Center, typed custom data. 
 * [2.0.5](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/2.0.3/apptentive_ios_sdk-2.0.5.tar.gz) - Bug fixes missing Info.plist for CocoaPods. 
 * [2.0.4](https://apptentive-downloads.s3.amazonaws.com/releases/apptentive-ios/2.0.3/apptentive_ios_sdk-2.0.4.tar.gz) - Bug fixes missing Info.plist keys, Chinese and Portuguese Localizations. 
