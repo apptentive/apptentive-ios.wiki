@@ -2,12 +2,13 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [3.0.0](https://github.com/apptentive/apptentive-ios/releases/download/v2.1.3/apptentive_ios_sdk-3.0.0.tar.gz) - New survey UI, new styling capabilities. 
+* [3.1.0](https://github.com/apptentive/apptentive-ios/releases/download/v3.1.0/apptentive_ios_sdk-3.1.0.tar.gz) - New "Other" answer choice in surveys, replace FeedbackDemo with Demo and Example apps. 
 
 # Older Releases
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [3.0.0](https://github.com/apptentive/apptentive-ios/releases/download/v3.0.0/apptentive_ios_sdk-3.0.0.tar.gz) - New survey UI, new styling capabilities. 
 * [2.1.3](https://github.com/apptentive/apptentive-ios/releases/download/v2.1.3/apptentive_ios_sdk-2.1.3.tar.gz) - Bug fixes. 
 * [2.1.2](https://github.com/apptentive/apptentive-ios/releases/download/v2.1.2/apptentive_ios_sdk-2.1.2.tar.gz) - Bug fixes, module name. 
 * [2.1.1](https://github.com/apptentive/apptentive-ios/releases/download/v2.1.1/apptentive_ios_sdk-2.1.1.tar.gz) - Bug fixes, deprecation warning fixes, and code formatting. 
