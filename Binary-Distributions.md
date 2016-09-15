@@ -2,12 +2,13 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [3.2.1](https://github.com/apptentive/apptentive-ios/releases/download/v3.2.1/apptentive_ios_sdk-3.2.1.tar.gz) - Improve stability and add compatibility with iOS 10.  
+* [3.3.0](https://github.com/apptentive/apptentive-ios/releases/download/v3.3.0/apptentive_ios_sdk-3.3.0.tar.gz) - Improve API for Swift 3, drop iOS 7 support.  
 
 # Older Releases
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [3.2.1](https://github.com/apptentive/apptentive-ios/releases/download/v3.2.1/apptentive_ios_sdk-3.2.1.tar.gz) - Improve stability and add compatibility with iOS 10.  
 * [3.2.0](https://github.com/apptentive/apptentive-ios/releases/download/v3.2.0/apptentive_ios_sdk-3.2.0.tar.gz) - Add Range survey question type, improve RTL support, miscellaneous bug fixes.  
 * [3.1.1](https://github.com/apptentive/apptentive-ios/releases/download/v3.1.1/apptentive_ios_sdk-3.1.1.tar.gz) - Fix survey style race condition, and improve scrolling in surveys during validation. 
 * [3.1.0](https://github.com/apptentive/apptentive-ios/releases/download/v3.1.0/apptentive_ios_sdk-3.1.0.tar.gz) - New "Other" answer choice in surveys, replace FeedbackDemo with Demo and Example apps. 
