@@ -2,12 +2,13 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [3.4.0](https://github.com/apptentive/apptentive-ios/releases/download/v3.4.0/apptentive_ios_sdk-3.4.0.tar.gz) - Bug fixes.  
+* [3.4.1](https://github.com/apptentive/apptentive-ios/releases/download/v3.4.1/apptentive_ios_sdk-3.4.1.tar.gz) - Fixes to visual issues in Surveys and Upgrade Messages.  
 
 # Older Releases
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [3.4.0](https://github.com/apptentive/apptentive-ios/releases/download/v3.4.0/apptentive_ios_sdk-3.4.0.tar.gz) - Bug fixes.  
 * [3.3.3](https://github.com/apptentive/apptentive-ios/releases/download/v3.3.3/apptentive_ios_sdk-3.3.3.tar.gz) - Fix for launch event.  
 * [3.3.2](https://github.com/apptentive/apptentive-ios/releases/download/v3.3.2/apptentive_ios_sdk-3.3.2.tar.gz) - Shared Dynamic Framework support.  
 * [3.3.0](https://github.com/apptentive/apptentive-ios/releases/download/v3.3.0/apptentive_ios_sdk-3.3.0.tar.gz) - Improve API for Swift 3, drop iOS 7 support.  
