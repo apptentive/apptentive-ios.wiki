@@ -2,12 +2,13 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [3.4.3](https://github.com/apptentive/apptentive-ios/releases/download/v3.4.3/apptentive_ios_sdk-3.4.3.tar.gz) - Fixes to bug where push could stop working after cold relauch. 
+* [3.5.0](https://github.com/apptentive/apptentive-ios/releases/download/v3.5.0/apptentive_ios_sdk-3.5.0.tar.gz) - Add support for `SKStoreReviewController`. 
 
 # Older Releases
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [3.4.3](https://github.com/apptentive/apptentive-ios/releases/download/v3.4.3/apptentive_ios_sdk-3.4.3.tar.gz) - Fixes to bug where push could stop working after cold relauch. 
 * [3.4.2](https://github.com/apptentive/apptentive-ios/releases/download/v3.4.2/apptentive_ios_sdk-3.4.2.tar.gz) - Fixes to minor bugs and an internal method to close open interactions programmatically. 
 * [3.4.1](https://github.com/apptentive/apptentive-ios/releases/download/v3.4.1/apptentive_ios_sdk-3.4.1.tar.gz) - Fixes to visual issues in Surveys and Upgrade Messages.  
 * [3.4.0](https://github.com/apptentive/apptentive-ios/releases/download/v3.4.0/apptentive_ios_sdk-3.4.0.tar.gz) - Bug fixes.  
