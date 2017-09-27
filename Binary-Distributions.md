@@ -2,12 +2,17 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [4.0.1](https://github.com/apptentive/apptentive-ios/releases/download/v4.0.1/apptentive_ios_sdk-4.0.1.tar.gz) - Fixes to custom data, legacy migrations and JWT deletion. 
+* [4.0.6](https://github.com/apptentive/apptentive-ios/releases/download/v4.0.6/apptentive_ios_sdk-4.0.6.tar.gz) - Unified background task, fix to Core Data concurrency. 
 
 # Older Releases
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [4.0.5](https://github.com/apptentive/apptentive-ios/releases/download/v4.0.5/apptentive_ios_sdk-4.0.5.tar.gz) - Bug fixes and improvements. 
+* [4.0.4](https://github.com/apptentive/apptentive-ios/releases/download/v4.0.4/apptentive_ios_sdk-4.0.4.tar.gz) - Bug fixes and improvements. 
+* [4.0.3](https://github.com/apptentive/apptentive-ios/releases/download/v4.0.3/apptentive_ios_sdk-4.0.3.tar.gz) - Fix for JSON deserialization crash. 
+* [4.0.2](https://github.com/apptentive/apptentive-ios/releases/download/v4.0.2/apptentive_ios_sdk-4.0.2.tar.gz) - Fix for potential deadlock. 
+* [4.0.1](https://github.com/apptentive/apptentive-ios/releases/download/v4.0.1/apptentive_ios_sdk-4.0.1.tar.gz) - Fixes to custom data, legacy migrations and JWT deletion. 
 * [4.0.0](https://github.com/apptentive/apptentive-ios/releases/download/v4.0.0/apptentive_ios_sdk-4.0.0.tar.gz) - Multi-user support. 
 * [3.5.1](https://github.com/apptentive/apptentive-ios/releases/download/v3.5.1/apptentive_ios_sdk-3.5.1.tar.gz) - Update `SKStoreReviewController` launch code to use selectors instead of blocks. 
 * [3.5.0](https://github.com/apptentive/apptentive-ios/releases/download/v3.5.0/apptentive_ios_sdk-3.5.0.tar.gz) - Add support for `SKStoreReviewController`. 
