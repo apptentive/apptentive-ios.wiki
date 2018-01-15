@@ -8,6 +8,7 @@ These are the downloads for our binary distributions.
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [4.1.2](https://github.com/apptentive/apptentive-ios/releases/download/v4.1.2/apptentive_ios_sdk-4.1.2.tar.gz) - Bug fixes. 
 * [4.1.1](https://github.com/apptentive/apptentive-ios/releases/download/v4.1.1/apptentive_ios_sdk-4.1.1.tar.gz) - Bug fixes and iPhone X improvements. 
 * [4.1.0](https://github.com/apptentive/apptentive-ios/releases/download/v4.1.0/apptentive_ios_sdk-4.1.0.tar.gz) - Accessibility, Troubleshooting Mode, bug fixes. 
 * [4.0.10](https://github.com/apptentive/apptentive-ios/releases/download/v4.0.10/apptentive_ios_sdk-4.0.10.tar.gz) - Bug fixes. 
