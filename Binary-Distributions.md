@@ -2,13 +2,16 @@ These are the downloads for our binary distributions.
 
 # Latest Release
 
-* [4.1.1](https://github.com/apptentive/apptentive-ios/releases/download/v4.1.1/apptentive_ios_sdk-4.1.1.tar.gz) - Bug fixes and iPhone X improvements. 
+* [5.0.0](https://github.com/apptentive/apptentive-ios/releases/download/v5.0.0/apptentive_ios_sdk-5.0.0.tar.gz) - Asynchronous methods. 
 
 # Older Releases
 
 We maintain the downloads for older binary distributions for debugging and compatibility purposes.
 
+* [4.1.1](https://github.com/apptentive/apptentive-ios/releases/download/v4.1.1/apptentive_ios_sdk-4.1.1.tar.gz) - Bug fixes and iPhone X improvements. 
 * [4.1.0](https://github.com/apptentive/apptentive-ios/releases/download/v4.1.0/apptentive_ios_sdk-4.1.0.tar.gz) - Accessibility, Troubleshooting Mode, bug fixes. 
+* [4.0.10](https://github.com/apptentive/apptentive-ios/releases/download/v4.0.10/apptentive_ios_sdk-4.0.10.tar.gz) - Bug fixes. 
+* [4.0.9](https://github.com/apptentive/apptentive-ios/releases/download/v4.0.9/apptentive_ios_sdk-4.0.9.tar.gz) - Restore iOS 8 support. 
 * [4.0.8](https://github.com/apptentive/apptentive-ios/releases/download/v4.0.8/apptentive_ios_sdk-4.0.8.tar.gz) - Bug fixes and iPhone X improvements. 
 * [4.0.7](https://github.com/apptentive/apptentive-ios/releases/download/v4.0.7/apptentive_ios_sdk-4.0.7.tar.gz) - iPhone X, User Notifications compatibility, fixes and improvements. 
 * [4.0.6](https://github.com/apptentive/apptentive-ios/releases/download/v4.0.6/apptentive_ios_sdk-4.0.6.tar.gz) - Unified background task, fix to Core Data concurrency. 
